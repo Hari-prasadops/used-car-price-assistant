@@ -1,7 +1,7 @@
 # 🚗 Used Car Price Insight Assistant (AI-27)
 
 ## 1. Live App Link
-* **Streamlit Community Cloud:** [Add your live .streamlit.app link here after deployment]
+* **Streamlit Community Cloud:** https://hari-used-car-assistant.streamlit.app
 
 ## 2. Problem & Dataset Source
 Used-car buyers often struggle to judge whether a seller's asking price is fair for a given model, age, and mileage. This assistant combines deterministic statistical filtering in **Pandas** with contextual buyer guidance from the **Groq API**.
