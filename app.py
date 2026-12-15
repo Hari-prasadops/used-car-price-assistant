@@ -101,16 +101,16 @@ st.caption(
     "not official appraisals. Listing data does not reflect actual mechanical, accident, or physical condition."
 )
 
-uploaded_file = st.file_uploader("Upload Used Cars CSV", type=["csv"])
-
-if uploaded_file is None:
-    st.info("Please upload `used_cars.csv` (minimum 150 rows) to begin.")
-    st.stop()
+uploaded_file = st.file_uploader("Upload Used Cars CSV (optional - default dataset pre-loaded)", type=["csv"])
 
 try:
-    df = pd.read_csv(uploaded_file)
+    if uploaded_file is not None:
+        df = pd.read_csv(uploaded_file)
+    else:
+        df = pd.read_csv("data/used_cars.csv")
+        st.caption("Loaded default dataset: `data/used_cars.csv` (167 rows). Upload another CSV above to override.")
 except Exception as e:
-    st.error(f"Failed to read CSV file: {e}")
+    st.error(f"failed to read CSV file: {e}")
     st.stop()
 
 if df.empty:
